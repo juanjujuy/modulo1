@@ -11,6 +11,10 @@ export function calcularTotal(items: readonly ItemCarrito[]): number {
     }
 
     const descuento = item.descuento ?? 0;
+    if (descuento < 0 || descuento > 1 || Number.isNaN(descuento)) {
+      throw new Error('Descuento inválido');
+    }
+
     const subtotal = item.precio * item.cantidad * (1 - descuento);
     return acumulado + subtotal;
   }, 0);

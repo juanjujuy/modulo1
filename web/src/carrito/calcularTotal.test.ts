@@ -16,4 +16,16 @@ describe('calcularTotal', () => {
       calcularTotal([{ precio: 100, cantidad: -1 }])
     ).toThrow(new Error('Cantidad inválida'));
   });
+
+  it('lanza un Error si el descuento supera el 100%', () => {
+    expect(() =>
+      calcularTotal([{ precio: 100, cantidad: 1, descuento: 1.2 }])
+    ).toThrow(new Error('Descuento inválido'));
+  });
+
+  it('lanza un Error si el descuento es negativo', () => {
+    expect(() =>
+      calcularTotal([{ precio: 100, cantidad: 1, descuento: -0.1 }])
+    ).toThrow(new Error('Descuento inválido'));
+  });
 });
