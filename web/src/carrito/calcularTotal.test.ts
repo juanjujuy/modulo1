@@ -19,4 +19,10 @@ describe('calcularTotal', () => {
       'Cantidad inválida',
     )
   })
+
+  it('lanza un error si el descuento es mayor a 100%', () => {
+    expect(() =>
+      calcularTotal([{ precio: 100, cantidad: 1, descuento: 1.5 }]),
+    ).toThrowError('Descuento inválido')
+  })
 })

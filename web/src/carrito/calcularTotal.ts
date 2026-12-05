@@ -13,6 +13,10 @@ export function calcularTotal(items: readonly ItemCarrito[]): number {
     }
 
     const descuento = item.descuento ?? 0
+    if (descuento > 1) {
+      throw new Error('Descuento inválido')
+    }
+
     total += item.precio * item.cantidad * (1 - descuento)
   }
 
